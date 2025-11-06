@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Booking System</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+  :root {
+  --primary: #1a73e8;
+  --primary-dark: #0d47a1;
+  --secondary: #e3f2fd;
+  --light: #f8f9fa;
+  --dark: #343a40;
+}
+
+/* Make page layout flex-based so footer sticks at bottom */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+}
+
+main {
+  flex: 1; /* Pushes footer down if content is small */
+}
+
+/* Navbar */
+.navbar {
+  background: var(--primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 100px 0;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* Cards */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+.car-img {
+  height: 200px;
+  object-fit: cover;
+}
+.status-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* Section Titles */
+.section-title {
+  position: relative;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  font-weight: 700;
+}
+.section-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background-color: var(--primary);
+}
+
+/* Features */
+.feature-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+.feature-card {
+  text-align: center;
+  padding: 30px 20px;
+  height: 100%;
+}
+
+/* Auth Container */
+.auth-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  background: white;
+}
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.25rem rgba(26, 115, 232, 0.25);
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark);
+  color: white;
+  padding: 40px 0 20px;
+  margin-top: auto; /* Stays at bottom */
+}
+.social-links a {
+  color: white;
+  font-size: 1.5rem;
+  margin-right: 15px;
+  transition: color 0.3s;
+}
+.social-links a:hover {
+  color: var(--primary);
+}
+
+/* Booking Success Toast */
+.booking-success {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  max-width: 350px;
+}
+
+/* Contact Section */
+#contact .card {
+  transition: 0.3s ease-in-out;
+}
+#contact .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+#contact .form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 6px rgba(26, 115, 232, 0.4);
+}
+/* About Section */
+#about {
+  font-size: 1.1rem;       /* Bigger text */
+  line-height: 1.8;        /* More spacing for readability */
+  color: #444;             /* Softer dark color for better contrast */
+}
+
+#about h2, 
+#about h3 {
+  font-size: 2rem;         /* Section title */
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--primary-dark);
+}
+
+#about p {
+  margin-bottom: 15px;
+}
+
+
+
+  
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#" onclick="showSection('home')">
+      <i class="bi bi-car-front-fill me-2"></i>RentalBooking
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="showSection('home')">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="showSection('about')">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="showSection('services')">Cars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="showSection('contact')">Contact</a>
+        </li>
+      </ul>
+      <div class="d-flex">
+        <!-- Auth Links (default visible) -->
+        <div id="authLinks" class="d-flex">
+          <button class="btn btn-outline-light me-2" onclick="showLoginForm()">Sign In</button>
+          <button class="btn btn-light" onclick="showRegisterForm()">Sign Up</button>
+        </div>
+        <!-- Logout Button (hidden by default with d-none) -->
+        <div id="logoutBtn" class="d-none">
+          <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="container-fluid p-0">
+  <div class="hero-section text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-4">Find Your Perfect Rental Car</h1>
+      <p class="lead mb-4">Discover the best deals and book your ideal car in just a few clicks</p>
+      <button class="btn btn-primary btn-lg" onclick="showSection('services')">Browse Cars <i class="bi bi-arrow-right ms-2"></i></button>
+    </div>
+  </div>
+
+  <div class="container my-5">
+    <h2 class="section-title text-center">Why Choose Us</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card feature-card">
+          <i class="bi bi-tag feature-icon"></i>
+          <h3>Best Prices</h3>
+          <p>Get the most competitive rates with no hidden fees.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card">
+          <i class="bi bi-geo-alt feature-icon"></i>
+          <h3>Wide Selection</h3>
+          <p>Choose from a diverse fleet of well-maintained vehicles.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card">
+          <i class="bi bi-shield-check feature-icon"></i>
+          <h3>24/7 Support</h3>
+          <p>Our team is always available to assist you with any needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5" style="display: none;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h2 class="section-title">About Us</h2>
+        <p class="lead">We're committed to providing the best rental experience for our customers.</p>
+        <p>Founded in 2010, RentalBooking has grown to become a trusted name in the car rental industry. Our mission is to make renting a car as simple and hassle-free as possible.</p>
+        <p>With thousands of satisfied customers and a growing fleet of vehicles, we're proud to offer exceptional service at competitive prices.</p>
+        <div class="d-flex mt-4">
+          <div class="me-4">
+            <h3>500+</h3>
+            <p>Vehicles</p>
+          </div>
+          <div class="me-4">
+            <h3>10K+</h3>
+            <p>Customers</p>
+          </div>
+          <div>
+            <h3>24/7</h3>
+            <p>Support</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid rounded shadow" alt="About us">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5" style="display: none;">
+  <div class="container">
+    <!-- Title -->
+    <h2 class="section-title text-center mb-3">Available Cars</h2>
+    <p class="lead text-center mb-4">Browse our selection of premium rental vehicles</p>
+    
+     <!-- Filter Section -->
+     <div class="card mb-4 shadow-sm">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label">Car Type</label>
+            <select id="filterType" class="form-select">
+              <option value="all" selected>All Types</option>
+              <option value="sedan">Sedan</option>
+              <option value="suv">SUV</option>
+              <option value="luxury">Luxury</option>
+              <option value="sports">Sports</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Price Range</label>
+            <select id="filterPrice" class="form-select">
+              <option value="all" selected>Any Price</option>
+              <option value="under50">Under ₹4000</option>
+              <option value="50to100">₹4000 - ₹8000</option>
+              <option value="100to200">₹8000 - ₹16000</option>
+              <option value="over200">Over ₹16000</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Sort By</label>
+            <select id="filterSort" class="form-select">
+              <option value="recommended" selected>Recommended</option>
+              <option value="lowHigh">Price: Low to High</option>
+              <option value="highLow">Price: High to Low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <button id="applyFiltersBtn" class="btn btn-primary w-100">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Booking Success Message -->
+    <div id="bookingSuccess" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+      <i class="bi bi-check-circle-fill me-2"></i>
+      <span id="successMessage"></span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Cars List -->
+    <div id="servicesCarsList" class="row g-4">
+      <!-- Car cards will be dynamically inserted here -->
+    </div>
+  </div>
+</section>
+    
+    <!-- Booking Success Message -->
+    <div id="bookingSuccess" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+      <i class="bi bi-check-circle-fill me-2"></i>
+      <span id="successMessage"></span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Cars List -->
+    <div id="servicesCarsList" class="row g-4"></div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5" style="display: none; background: #f9fbfd;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">Get In Touch</h2>
+      <p class="text-muted">We’d love to hear from you. Fill out the form or reach us directly.</p>
+    </div>
+
+    <div class="row g-4">
+   <!-- Contact Form -->
+<div class="col-lg-7">
+  <div class="card shadow border-0 rounded-4">
+    <div class="card-body p-4">
+      <h4 class="mb-3 text-primary">Send Us a Message</h4>
+      <form id="contactForm">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">First Name</label>
+            <input type="text" class="form-control rounded-3" placeholder="Enter first name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Last Name</label>
+            <input type="text" class="form-control rounded-3" placeholder="Enter last name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Email</label>
+            <input type="email" class="form-control rounded-3" placeholder="example@email.com" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Phone</label>
+            <input type="tel" class="form-control rounded-3" placeholder="+91 98765 43210">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Subject</label>
+            <input type="text" class="form-control rounded-3" placeholder="Enter subject" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Message</label>
+            <textarea class="form-control rounded-3" rows="5" placeholder="Type your message..." required></textarea>
+          </div>
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary px-4 py-2 mt-3 rounded-pill shadow-sm">
+              Send Message <i class="bi bi-send ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Success Message -->
+      <div id="successMsg" class="alert alert-success mt-3 d-none text-center" role="alert">
+        ✅ Your message has been sent successfully! We’ll get back to you soon.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+      <!-- Contact Info -->
+      <div class="col-lg-5">
+        <div class="card shadow border-0 rounded-4 h-100">
+          <div class="card-body p-4">
+            <h4 class="mb-3 text-primary">Contact Information</h4>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3 d-flex align-items-start">
+                <i class="bi bi-geo-alt-fill text-primary me-2 fs-5"></i>
+                <div>
+                  <span class="d-block fw-semibold">123 Rental Street</span>
+                  <span class="d-block">Anna Nagar</span>
+                  <span class="d-block">Chennai, Tamil Nadu</span>
+                </div>
+              </li>
+              
+              <li class="mb-3">
+                <i class="bi bi-telephone-fill text-primary me-2"></i>
+                <span>+91-1234567890</span>
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-envelope-fill text-primary me-2"></i>
+                <span>support@rentalbooking.com</span>
+              </li>
+            </ul>
+            <hr>
+            <h4 class="mb-3 text-primary">Business Hours</h4>
+            <ul class="list-unstyled">
+              <li><i class="bi bi-clock text-primary me-2"></i> Mon - Fri: 9am - 8pm</li>
+              <li><i class="bi bi-clock text-primary me-2"></i> Sat: 10am - 6pm</li>
+              <li><i class="bi bi-clock text-primary me-2"></i> Sun: 10am - 4pm</li>
+            </ul>
+            <div class="mt-4">
+              <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.815911288665!2d80.21204197483267!3d13.08780788723625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5263e3a2e1cf47%3A0x5b8f6c93f5e3c8!2sAnna%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1726401800000!5m2!1sen!2sin" 
+              width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy">
+            </iframe>
+            
+            
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Login Form -->
+<section id="login" class="py-5" style="display: none;">
+  <div class="auth-container">
+    <div class="text-center mb-4">
+      <i class="bi bi-person-circle display-4 text-primary"></i>
+      <h2 class="mt-2">Sign In</h2>
+      <p class="text-muted">Access your account to continue</p>
+    </div>
+    <form onsubmit="login(); return false;">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Login As</label>
+        <select id="loginRole" class="form-select">
+          <option value="user">User</option>
+          <option value="dealer">Dealer</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="rememberMe">
+        <label class="form-check-label" for="rememberMe">Remember me</label>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-2">Sign In</button>
+    </form>
+    <div class="text-center mt-3">
+      <p>Don't have an account? <a href="#" onclick="showRegisterForm()" class="text-decoration-none">Sign Up</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Register Form -->
+<section id="register" class="py-5" style="display: none;">
+  <div class="auth-container">
+    <div class="text-center mb-4">
+      <i class="bi bi-person-plus display-4 text-primary"></i>
+      <h2 class="mt-2">Create Account</h2>
+      <p class="text-muted">Join us to start renting vehicles</p>
+    </div>
+    <form onsubmit="register(); return false;">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="regEmail" class="form-control" placeholder="Enter your email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" id="regPassword" class="form-control" placeholder="Create a password" required autocomplete="new-password">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Account Type</label>
+        <select id="regRole" class="form-select">
+          <option value="user">User</option>
+          <option value="dealer">Dealer</option>
+        </select>
+      </div>
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="termsCheck" required>
+        <label class="form-check-label" for="termsCheck">I agree to the <a href="#" class="text-decoration-none">Terms and Conditions</a></label>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-2">Create Account</button>
+    </form>
+    <div class="text-center mt-3">
+      <p>Already have an account? <a href="#" onclick="showLoginForm()" class="text-decoration-none">Sign In</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Dashboard -->
+<section id="dashboard" class="py-5" style="display: none;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body text-center">
+            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+              <i class="bi bi-person text-white fs-2"></i>
+            </div>
+            <h3>Welcome <span id="userName"></span>!</h3>
+            <p class="text-muted">You are logged in to your account</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Your Recent Activity</h4>
+            <div class="alert alert-info">
+              <i class="bi bi-info-circle me-2"></i>You don't have any recent bookings yet.
+            </div>
+            <div class="d-grid">
+              <button class="btn btn-outline-primary" onclick="showSection('services')">
+                <i class="bi bi-search me-2"></i>Browse Available Cars
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h4>RentalBooking</h4>
+        <p>Your trusted partner for car rentals. We offer the best vehicles at competitive prices with exceptional customer service.</p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" onclick="showSection('home')" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" onclick="showSection('about')" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" onclick="showSection('services')" class="text-white text-decoration-none">Cars</a></li>
+          <li><a href="#" onclick="showSection('contact')" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4 mb-4">
+        <h5>Popular Locations</h5>
+        <ul class="list-unstyled">
+          <li>New York</li>
+          <li>Los Angeles</li>
+          <li>Chicago</li>
+          <li>Miami</li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4 mb-4">
+        <h5>Contact Info</h5>
+        <ul class="list-unstyled">
+          <li><i class="bi bi-geo-alt me-2"></i> 123 Rental St, Anna Nagar, Chennai, Tamil Nadu</li>
+          <li><i class="bi bi-telephone me-2"></i> +91-1234567890</li>
+          <li><i class="bi bi-envelope me-2"></i> support@rentalbooking.com</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="mt-4">
+    <div class="text-center py-3">
+      <p class="mb-0">&copy; 2023 RentalBooking. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+<!-- Booking Success Alert -->
+<div id="bookingSuccessAlert" class="booking-success alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+  <i class="bi bi-check-circle-fill me-2"></i>
+  <span id="bookingSuccessMessage"></span>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+
+<!-- Bootstrap Bundle with Popper (JS) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Firebase SDK -->
+<script type="module" src="car.js"></script>
+    
+   
+  
+</body>
+</html>
