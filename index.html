@@ -188,7 +188,27 @@ footer {
   margin-bottom: 15px;
 }
 
+/* Hidden sections */
+.hidden-section {
+  display: none;
+}
 
+/* Dashboard circle */
+.dashboard-circle {
+  width: 80px;
+  height: 80px;
+}
+
+/* Embedded map */
+.embedded-map {
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Contact section background */
+.contact-bg {
+  background: #f9fbfd;
+}
 
   
 </style>
@@ -201,7 +221,7 @@ footer {
     <a class="navbar-brand" href="#" onclick="showSection('home')">
       <i class="bi bi-car-front-fill me-2"></i>RentalBooking
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" title="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
@@ -273,7 +293,7 @@ footer {
 </section>
 
 <!-- About Section -->
-<section id="about" class="py-5" style="display: none;">
+<section id="about" class="py-5 hidden-section">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-6">
@@ -304,7 +324,7 @@ footer {
 </section>
 
 <!-- Services Section -->
-<section id="services" class="py-5" style="display: none;">
+<section id="services" class="py-5 hidden-section">
   <div class="container">
     <!-- Title -->
     <h2 class="section-title text-center mb-3">Available Cars</h2>
@@ -351,7 +371,7 @@ footer {
     </div>
     
     <!-- Booking Success Message -->
-    <div id="bookingSuccess" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+    <div id="bookingSuccess" class="alert alert-success alert-dismissible fade show hidden-section" role="alert">
       <i class="bi bi-check-circle-fill me-2"></i>
       <span id="successMessage"></span>
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -365,7 +385,7 @@ footer {
 </section>
     
     <!-- Booking Success Message -->
-    <div id="bookingSuccess" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+    <div id="bookingSuccess" class="alert alert-success alert-dismissible fade show hidden-section" role="alert">
       <i class="bi bi-check-circle-fill me-2"></i>
       <span id="successMessage"></span>
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -377,7 +397,7 @@ footer {
 </section>
 
 <!-- Contact Section -->
-<section id="contact" class="py-5" style="display: none; background: #f9fbfd;">
+<section id="contact" class="py-5 hidden-section contact-bg">
   <div class="container">
     <div class="text-center mb-5">
       <h2 class="fw-bold text-primary">Get In Touch</h2>
@@ -468,7 +488,7 @@ footer {
             <div class="mt-4">
               <iframe 
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.815911288665!2d80.21204197483267!3d13.08780788723625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5263e3a2e1cf47%3A0x5b8f6c93f5e3c8!2sAnna%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1726401800000!5m2!1sen!2sin" 
-              width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy">
+              width="100%" height="200" class="embedded-map" allowfullscreen="" loading="lazy">
             </iframe>
             
             
@@ -481,7 +501,7 @@ footer {
 </section>
 
 <!-- Login Form -->
-<section id="login" class="py-5" style="display: none;">
+<section id="login" class="py-5 hidden-section">
   <div class="auth-container">
     <div class="text-center mb-4">
       <i class="bi bi-person-circle display-4 text-primary"></i>
@@ -518,7 +538,7 @@ footer {
 </section>
 
 <!-- Register Form -->
-<section id="register" class="py-5" style="display: none;">
+<section id="register" class="py-5 hidden-section">
   <div class="auth-container">
     <div class="text-center mb-4">
       <i class="bi bi-person-plus display-4 text-primary"></i>
@@ -558,13 +578,13 @@ footer {
 </section>
 
 <!-- Dashboard -->
-<section id="dashboard" class="py-5" style="display: none;">
+<section id="dashboard" class="py-5 hidden-section">
   <div class="container">
     <div class="row">
       <div class="col-lg-4">
         <div class="card">
           <div class="card-body text-center">
-            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3 dashboard-circle">
               <i class="bi bi-person text-white fs-2"></i>
             </div>
             <h3>Welcome <span id="userName"></span>!</h3>
@@ -599,10 +619,10 @@ footer {
         <h4>RentalBooking</h4>
         <p>Your trusted partner for car rentals. We offer the best vehicles at competitive prices with exceptional customer service.</p>
         <div class="social-links">
-          <a href="#"><i class="bi bi-facebook"></i></a>
-          <a href="#"><i class="bi bi-twitter"></i></a>
-          <a href="#"><i class="bi bi-instagram"></i></a>
-          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
         </div>
       </div>
       <div class="col-lg-2 col-md-4 mb-4">
@@ -643,7 +663,7 @@ footer {
 <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
 
 <!-- Booking Success Alert -->
-<div id="bookingSuccessAlert" class="booking-success alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+<div id="bookingSuccessAlert" class="booking-success alert alert-success alert-dismissible fade show hidden-section" role="alert">
   <i class="bi bi-check-circle-fill me-2"></i>
   <span id="bookingSuccessMessage"></span>
   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
